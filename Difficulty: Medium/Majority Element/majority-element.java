@@ -1,25 +1,15 @@
 class Solution {
     int majorityElement(int arr[]) {
         // code here
-       int n=arr.length;
-       int max=0;
-       for(int num:arr){
-           max=Math.max(max,num);
-           
-       }
+        int n=arr.length;
+        HashMap<Integer,Integer> map=new HashMap<>();
+        for(int num:arr){
+            map.put(num,map.getOrDefault(num,0)+1);
         
-        
-       
-        
-        
-        
-        int hash[]=new int[max+1];
-        for(int i=0;i<n;i++){
-            hash[arr[i]]+=1;
-
-        if(hash[arr[i]]>n/2){
-            return arr[i];
+        if(map.get(num)>n/2){
+            return num;
         }
-        }return -1;
+        }
+        return -1;
     }
 }
